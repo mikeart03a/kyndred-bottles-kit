@@ -1,0 +1,58 @@
+# Running Kyndred (Windows) on Linux via Bottles
+
+This kit lets you run the Windows **Kyndred** desktop app (`Kyndred_*_x64-setup.exe`, a Tauri + Edge WebView2 app) cleanly on Linux using **Bottles**.
+
+## Why Normal Wine / Default Bottles Fails
+
+Three separate issues break Kyndred out of the box under Wine/Bottles:
+
+1. **NSIS WebView2 installer conflict (Error 4):** If Edge WebView2 is already installed in the bottle, the NSIS setup tries to install an older WebView2 runtime and aborts with *"Higher version already installed"*. Extracting `Kyndred.exe` and `frame_bench.exe` directly from the NSIS installer with `7z` sidesteps this completely.
+2. **Wine `ole32.dll` (`RevokeDragDrop`) crash:** On startup, Tauri calls `RevokeDragDrop` on Edge WebView2's child windows. Older/upstream Wine (`soda-11.0-10`, Wine 11.21, `ge-proton11-12`) dereferences a cross-process `IDropTarget` pointer and segfaults. **Steam's Proton Experimental** includes the `GetWindowThreadProcessId` check that fixes this crash.
+3. **Black / frozen WebView2 window:** Chromium/WebView2's hardware GPU compositor freezes to a black window over Wine/DXVK, and Tauri overrides the `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` environment variable. Setting `--disable-gpu --disable-gpu-compositing` through the **Windows WebView2 Group Policy registry keys** forces Edge WebView2 to merge the flags anyway.
+
+---
+
+## Requirements
+
+- **Bottles** (Flatpak recommended)
+- **Steam** with **Proton Experimental** installed (look under *Library → Tools → Proton Experimental*)
+- **`7z`** (`sudo apt install 7zip` or `p7zip-full`)
+- Your downloaded `Kyndred_1.2.0_x64-setup.exe`
+
+---
+
+## Quick Setup
+
+### Step 1: Copy Proton Experimental into Bottles as a Runner
+```bash
+chmod +x setup-kyndred-bottles.sh
+./setup-kyndred-bottles.sh
+```
+*(This makes a standalone copy of Proton Experimental's Wine engine inside Bottles as `proton-experimental-wine`—it does not modify Steam's files.)*
+
+### Step 2: Import the Bottles Config
+1. **Fully quit** (`Ctrl+Q`) and reopen **Bottles** so it sees the new `proton-experimental-wine` runner.
+2. Open Bottles' menu (**☰**) → **Preferences / Import & Export** → **Import from Backup** → **Configuration** and select `kyndred-bottles-config.yml`.
+3. Wait for Bottles to create the `Kyndred` bottle and install its dependencies (`allfonts`, `vcredist2022`, `webview2`).
+
+### Step 3: Extract & Register Kyndred
+```bash
+./setup-kyndred-bottles.sh ~/Downloads/Kyndred_1.2.0_x64-setup.exe
+```
+
+### Step 4: Launch
+**Fully quit (`Ctrl+Q`) and reopen Bottles**, open the **Kyndred** bottle, and click **Play** on **Kyndred**!
+
+*(Optional: Click **`⋮` → Add Desktop Entry** next to Kyndred to pin it to your Linux application menu. If Bottles is Flatpak, grant `xdg-data/applications` in Flatseal so desktop entries work.)*
+
+---
+
+## Manual Setup (Without the Helper Script)
+
+1. Copy `<Steam>/steamapps/common/Proton - Experimental/files` to:
+   - Flatpak Bottles: `~/.var/app/com.usebottles.bottles/data/bottles/runners/proton-experimental-wine`
+   - Native Bottles: `~/.local/share/bottles/runners/proton-experimental-wine`
+2. Restart Bottles and import `kyndred-bottles-config.yml` (Configuration Backup).
+   - It automatically sets up the `webview2-fix-black-window` **Registry Rule** (`HKLM` and `HKCU\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments` → `"*"="--disable-gpu --disable-gpu-compositing"`).
+3. Extract `Kyndred.exe` and `frame_bench.exe` from `Kyndred_*_x64-setup.exe` using `7z x -tNsis` into the bottle's `drive_c/users/<your-user>/AppData/Local/Kyndred/`.
+4. Click **Add Shortcuts...** inside the bottle and select `Kyndred.exe`.

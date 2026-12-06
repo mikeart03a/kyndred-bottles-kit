@@ -1,0 +1,133 @@
+Arch: win64
+CompatData: ''
+Custom_Path: false
+D7VK: d7vk-v2.4
+DLL_Overrides: {}
+DXVK: dxvk-3.1.1
+Environment: Application
+Environment_Variables:
+    WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: --disable-gpu --disable-gpu-compositing
+External_Programs: {}
+Inherited_Environment_Variables:
+- DBUS_SESSION_BUS_ADDRESS
+- DISPLAY
+- HOME
+- LANG
+- LC_ALL
+- LC_CTYPE
+- LC_MESSAGES
+- MANGOHUD_CONFIG
+- PATH
+- PULSE_SERVER
+- TERM
+- TZ
+- USER
+- WAYLAND_DISPLAY
+- XAUTHORITY
+- XDG_CONFIG_HOME
+- XDG_RUNTIME_DIR
+- XMODIFIERS
+- XCURSOR_SIZE
+Installed_Dependencies:
+- allfonts
+- vcredist2022
+- webview2
+Language: sys
+LatencyFleX: latencyflex-v0.1.1
+Limit_System_Environment: true
+NVAPI: dxvk-nvapi-v0.9.3
+Name: Kyndred
+Notes: 'Kyndred (Windows Tauri/WebView2) config for Bottles. Requires a Proton runner with the cross-process ole32 RevokeDragDrop fix (e.g. Steam Proton Experimental copied as proton-experimental-wine).'
+Parameters:
+    adaptive_launch: false
+    custom_dpi: 96
+    d7vk: false
+    decorated: true
+    discrete_gpu: false
+    dpi_scaling: default
+    dxvk: true
+    dxvk_nvapi: false
+    eagle_tracing: false
+    fixme_logs: false
+    frame_rate_limit: 0
+    fsr: false
+    fsr_sharpening_strength: 8
+    fullscreen_capture: false
+    gamemode: false
+    gamescope: false
+    gamescope_borderless: false
+    gamescope_custom_options: ''
+    gamescope_fps: 0
+    gamescope_fps_no_focus: 0
+    gamescope_fullscreen: true
+    gamescope_game_height: 0
+    gamescope_game_width: 0
+    gamescope_scaling: false
+    gamescope_window_height: 0
+    gamescope_window_width: 0
+    hdr: false
+    hidraw_devices: []
+    latencyflex: false
+    lsfg_vk: false
+    lsfg_vk_flow_scale: 1.0
+    lsfg_vk_multiplier: 2
+    lsfg_vk_performance_mode: false
+    mangohud: false
+    mangohud_display_on_game_start: true
+    mouse_warp: true
+    obsvkc: false
+    pulseaudio_latency: false
+    renderer: gl
+    sandbox: false
+    sync: wine
+    take_focus: false
+    use_be_runtime: true
+    use_eac_runtime: true
+    use_runtime: false
+    use_steam_runtime: false
+    versioning_automatic: false
+    versioning_compression: false
+    versioning_exclusion_patterns: false
+    virtual_desktop: false
+    virtual_desktop_res: 1280x720
+    vkbasalt: false
+    vkd3d: true
+    vmtouch: false
+    vmtouch_cache_cwd: false
+    wayland: false
+    winebridge: false
+Path: Kyndred
+Registry_Rules:
+-   description: Force Edge WebView2 software compositing via Group Policy so Tauri cannot override the flags (prevents frozen black window under Wine/Proton).
+    keys: |
+        Windows Registry Editor Version 5.00
+
+        [HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments]
+        "*"="--disable-gpu --disable-gpu-compositing"
+
+        [HKEY_CURRENT_USER\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments]
+        "*"="--disable-gpu --disable-gpu-compositing"
+    name: webview2-fix-black-window
+    run_once: false
+    triggers:
+    - dependencies
+    - components
+    - start_program
+Runner: proton-experimental-wine
+RunnerPath: ''
+Sandbox:
+    share_input: false
+    share_net: false
+    share_sound: false
+    share_usb: false
+State: 0
+Uninstallers: {}
+VKD3D: vkd3d-proton-3.1
+Versioning: false
+Versioning_Exclusion_Patterns: []
+Windows: win10
+Winebridge: false
+WorkingDir: ''
+data: {}
+run_in_terminal: false
+session_arguments: ''
