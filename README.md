@@ -16,8 +16,23 @@ Three separate issues break Kyndred out of the box under Wine/Bottles:
 
 - **Bottles** (Flatpak recommended)
 - **Steam** with **Proton Experimental** installed (look under *Library → Tools → Proton Experimental*)
-- **`7z`** (`sudo apt install 7zip` or `p7zip-full`)
+- **`7z`**
+  - Debian / Ubuntu / Mint: `sudo apt install 7zip` (or `p7zip-full`)
+  - Arch / SteamOS / CachyOS: `sudo pacman -S 7zip`
+  - Fedora: `sudo dnf install 7zip`
 - Your downloaded `Kyndred_1.2.3_x64-setup.exe` (also works with `1.2.0`+)
+
+## Tested Environment
+
+This kit should work across distros (especially when using Bottles via Flatpak), but it was built and tested specifically on:
+
+- **OS:** Linux Mint 22.3 (Zena) — Ubuntu 24.04 LTS base
+- **Desktop / Display Server:** Cinnamon 6.6.9 on **X11** *(not tested on Wayland/XWayland—mileage may vary on Arch/Fedora Wayland desktops, especially for system tray and overlay behavior)*
+- **Kernel:** Linux `7.0.0-44-generic`
+- **Bottles:** `67.11` (Flatpak via Flathub)
+- **Runner:** Steam **Proton Experimental** (`experimental-11.0-20261203b-x86_64`) copied as `proton-experimental-wine`
+- **Edge WebView2 Runtime:** `158.0.4370.61`
+- **Kyndred:** `v1.2.0` and `v1.2.3` (`windows-x86_64`)
 
 ---
 
