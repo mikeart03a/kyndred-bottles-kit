@@ -37,7 +37,7 @@ LatencyFleX: latencyflex-v0.1.1
 Limit_System_Environment: true
 NVAPI: dxvk-nvapi-v0.9.3
 Name: Kyndred
-Notes: 'Kyndred (Windows Tauri/WebView2) config for Bottles. Requires a Proton runner with the cross-process ole32 RevokeDragDrop fix (e.g. Steam Proton Experimental copied as proton-experimental-wine).'
+Notes: 'Kyndred (Windows Tauri/WebView2) config for Bottles. Requires a Proton runner with the cross-process ole32 RevokeDragDrop fix (e.g. Steam Proton Experimental copied as proton-experimental-wine). Known limitation: the interactive desktop character overlay (--overlay) renders on top of an opaque black full-screen backdrop instead of a transparent background while active.'
 Parameters:
     adaptive_launch: false
     custom_dpi: 96

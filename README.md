@@ -56,3 +56,18 @@ chmod +x setup-kyndred-bottles.sh
    - It automatically sets up the `webview2-fix-black-window` **Registry Rule** (`HKLM` and `HKCU\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments` → `"*"="--disable-gpu --disable-gpu-compositing"`).
 3. Extract `Kyndred.exe` and `frame_bench.exe` from `Kyndred_*_x64-setup.exe` using `7z x -tNsis` into the bottle's `drive_c/users/<your-user>/AppData/Local/Kyndred/`.
 4. Click **Add Shortcuts...** inside the bottle and select `Kyndred.exe`.
+
+---
+
+## Known Limitations
+
+### Desktop Companion Overlay (`--overlay`) Renders an Opaque Black Backdrop
+
+Kyndred spawns an interactive desktop character inside a full-screen transparent overlay window (`Kyndred.exe --overlay`). On Windows, this relies on DWM per-pixel alpha transparency + DirectComposition so your desktop and other windows remain visible behind the character.
+
+Under Wine/Proton on Linux (especially with WebView2 software compositing enabled), that transparent overlay backdrop cannot composite alpha against the Linux desktop and instead renders as **solid opaque black**, covering your wallpaper and open windows while the overlay is active:
+
+![Desktop character overlay rendering with a solid black backdrop over the Linux Mint desktop](assets/overlay-black-backdrop.png)
+
+- **What still works:** The character and overlay UI elements still appear on screen and remain interactive, and your desktop panel/taskbar remains accessible.
+- **Workaround:** Use the main Kyndred window normally and toggle off / hide the desktop character overlay when you need to see other windows behind it.
