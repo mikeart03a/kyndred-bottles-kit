@@ -81,3 +81,19 @@ Under Wine/Proton on Linux (especially with WebView2 software compositing enable
 ![Desktop character overlay rendering with a solid black backdrop over the Linux Mint desktop](assets/overlay-black-backdrop.png)
 
 - **Workaround:** Use the main Kyndred window normally and disable/hide the desktop character overlay.
+
+---
+
+## Changelog
+
+### v1.0.2 (2026-12-06)
+- Verified compatibility with **Kyndred 1.2.3** (same Tauri 1.8.3 / WebView2 stack as 1.2.0).
+- Added a **Kyndred 1.2.3+ tip** explaining how to reopen the main window from the system tray (*Open Kyndred*) when it auto-hides after sign-in.
+- Added upgrade instructions and updated `setup-kyndred-bottles.sh` to avoid duplicating the `Kyndred` program entry when upgrading an existing bottle in place.
+
+### v1.0.1 (2026-12-06)
+- Added the **Known Limitations** section and screenshot (`assets/overlay-black-backdrop.png`) documenting the desktop character overlay (`--overlay`) opaque black backdrop and click-through focus behavior under Wine/X11.
+- Updated `Notes` inside `kyndred-bottles-config.yml` with the overlay caveat.
+
+### v1.0.0 (2026-12-05)
+- Initial release with portable Bottles configuration (`kyndred-bottles-config.yml`), embedded WebView2 Group Policy Registry Rule (`--disable-gpu --disable-gpu-compositing`), helper script (`setup-kyndred-bottles.sh`), and manual setup guide for **Kyndred 1.2.0**.
