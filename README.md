@@ -65,9 +65,11 @@ chmod +x setup-kyndred-bottles.sh
 
 Kyndred spawns an interactive desktop character inside a full-screen transparent overlay window (`Kyndred.exe --overlay`). On Windows, this relies on DWM per-pixel alpha transparency + DirectComposition so your desktop and other windows remain visible behind the character.
 
-Under Wine/Proton on Linux (especially with WebView2 software compositing enabled), that transparent overlay backdrop cannot composite alpha against the Linux desktop and instead renders as **solid opaque black**, covering your wallpaper and open windows while the overlay is active:
+Under Wine/Proton on Linux (especially with WebView2 software compositing enabled), that full-screen transparent overlay breaks in two ways:
+
+1. **Opaque black backdrop:** The transparent area cannot composite alpha against the Linux desktop, so it renders as **solid opaque black** covering your wallpaper and open windows while active.
+2. **Non-interactive / click-through focus:** Clicking on the character does **not** interact with the desktop companion—instead, focus falls through to whatever window is behind the overlay, bringing that background window to the front.
 
 ![Desktop character overlay rendering with a solid black backdrop over the Linux Mint desktop](assets/overlay-black-backdrop.png)
 
-- **What still works:** The character and overlay UI elements still appear on screen and remain interactive, and your desktop panel/taskbar remains accessible.
-- **Workaround:** Use the main Kyndred window normally and toggle off / hide the desktop character overlay when you need to see other windows behind it.
+- **Workaround:** Use the main Kyndred window normally and disable/hide the desktop character overlay.
