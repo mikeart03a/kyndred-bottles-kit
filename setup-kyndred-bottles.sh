@@ -91,7 +91,7 @@ if [[ -z "$INSTALLER_PATH" ]]; then
     echo "  2. Import 'kyndred-bottles-config.yml' via:"
     echo "     Menu -> Import & Export -> Import from Backup -> Configuration"
     echo "  3. Re-run this script with your Kyndred installer path to extract & register it:"
-    echo "     $0 ~/Downloads/Kyndred_1.2.0_x64-setup.exe $BOTTLE_NAME"
+    echo "     $0 ~/Downloads/Kyndred_1.2.3_x64-setup.exe $BOTTLE_NAME"
     exit 0
 fi
 
@@ -136,8 +136,12 @@ WINEPREFIX="$BOTTLE_DIR" "$RUNNER_DIR/bin/wine" reg add \
     /v '*' /t REG_SZ /d '--disable-gpu --disable-gpu-compositing' /f >/dev/null
 WINEPREFIX="$BOTTLE_DIR" "$RUNNER_DIR/bin/wineserver" -w
 
-echo "==> Registering Kyndred in Bottles Programs..."
-"${BOTTLES_CLI[@]}" add -b "$BOTTLE_NAME" -n Kyndred -p "$APP_DIR/Kyndred.exe"
+if "${BOTTLES_CLI[@]}" programs -b "$BOTTLE_NAME" 2>/dev/null | grep -qx -- "- Kyndred"; then
+    echo "==> 'Kyndred' is already registered in Bottles Programs (updated binaries in place)."
+else
+    echo "==> Registering Kyndred in Bottles Programs..."
+    "${BOTTLES_CLI[@]}" add -b "$BOTTLE_NAME" -n Kyndred -p "$APP_DIR/Kyndred.exe"
+fi
 
 echo ""
 echo "Done! Fully quit and reopen Bottles, then click Play on Kyndred."

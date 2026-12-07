@@ -1,6 +1,6 @@
 # Running Kyndred (Windows) on Linux via Bottles
 
-This kit lets you run the Windows **Kyndred** desktop app (`Kyndred_*_x64-setup.exe`, a Tauri + Edge WebView2 app) cleanly on Linux using **Bottles**.
+This kit lets you run the Windows **Kyndred** desktop app (`Kyndred_*_x64-setup.exe`, a Tauri + Edge WebView2 app — tested with **v1.2.0** and **v1.2.3**) cleanly on Linux using **Bottles**.
 
 ## Why Normal Wine / Default Bottles Fails
 
@@ -17,7 +17,7 @@ Three separate issues break Kyndred out of the box under Wine/Bottles:
 - **Bottles** (Flatpak recommended)
 - **Steam** with **Proton Experimental** installed (look under *Library → Tools → Proton Experimental*)
 - **`7z`** (`sudo apt install 7zip` or `p7zip-full`)
-- Your downloaded `Kyndred_1.2.0_x64-setup.exe`
+- Your downloaded `Kyndred_1.2.3_x64-setup.exe` (also works with `1.2.0`+)
 
 ---
 
@@ -37,13 +37,21 @@ chmod +x setup-kyndred-bottles.sh
 
 ### Step 3: Extract & Register Kyndred
 ```bash
-./setup-kyndred-bottles.sh ~/Downloads/Kyndred_1.2.0_x64-setup.exe
+./setup-kyndred-bottles.sh ~/Downloads/Kyndred_1.2.3_x64-setup.exe
 ```
 
 ### Step 4: Launch
 **Fully quit (`Ctrl+Q`) and reopen Bottles**, open the **Kyndred** bottle, and click **Play** on **Kyndred**!
 
+> **Kyndred 1.2.3+ tip:** Starting in `1.2.3`, Kyndred automatically hides the main app window after you sign in and leaves only the desktop overlay active. If you only see the overlay (or a black backdrop), click **Open Kyndred** from the Kyndred system tray icon to bring the main app window back.
+
 *(Optional: Click **`⋮` → Add Desktop Entry** next to Kyndred to pin it to your Linux application menu. If Bottles is Flatpak, grant `xdg-data/applications` in Flatseal so desktop entries work.)*
+
+### Upgrading to a Newer Kyndred Version Later
+When Kyndred releases an update, download the new `Kyndred_*_x64-setup.exe` (instead of running the in-app NSIS updater) and re-run Step 3 with the new installer path:
+```bash
+./setup-kyndred-bottles.sh ~/Downloads/Kyndred_<new-version>_x64-setup.exe
+```
 
 ---
 
