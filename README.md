@@ -1,6 +1,6 @@
 # Running Kyndred (Windows) on Linux via Bottles
 
-This kit lets you run the Windows **Kyndred** desktop app (`Kyndred_*_x64-setup.exe`, a Tauri + Edge WebView2 app — tested with **v1.2.0** and **v1.2.3**) cleanly on Linux using **Bottles**.
+This kit lets you run the Windows **Kyndred** desktop app (`Kyndred_*_x64-setup.exe`, a Tauri + Edge WebView2 app — tested with **v1.2.0**, **v1.2.3**, and **v1.2.5**) cleanly on Linux using **Bottles**.
 
 ## Why Normal Wine / Default Bottles Fails
 
@@ -20,7 +20,7 @@ Three separate issues break Kyndred out of the box under Wine/Bottles:
   - Debian / Ubuntu / Mint: `sudo apt install 7zip` (or `p7zip-full`)
   - Arch / SteamOS / CachyOS: `sudo pacman -S 7zip`
   - Fedora: `sudo dnf install 7zip`
-- Your downloaded `Kyndred_1.2.3_x64-setup.exe` (also works with `1.2.0`+)
+- Your downloaded `Kyndred_1.2.5_x64-setup.exe` (also works with `1.2.0`+)
 
 ## Tested Environment
 
@@ -29,10 +29,10 @@ This kit should work across distros (especially when using Bottles via Flatpak),
 - **OS:** Linux Mint 22.3 (Zena) — Ubuntu 24.04 LTS base
 - **Desktop / Display Server:** Cinnamon 6.6.9 on **X11** *(not tested on Wayland/XWayland—mileage may vary on Arch/Fedora Wayland desktops, especially for system tray and overlay behavior)*
 - **Kernel:** Linux `7.0.0-44-generic`
-- **Bottles:** `67.11` (Flatpak via Flathub)
+- **Bottles:** `67.12` (Flatpak via Flathub; previously tested on `67.10`/`67.11`)
 - **Runner:** Steam **Proton Experimental** (`experimental-11.0-20261203b-x86_64`) copied as `proton-experimental-wine`
 - **Edge WebView2 Runtime:** `158.0.4370.61`
-- **Kyndred:** `v1.2.0` and `v1.2.3` (`windows-x86_64`)
+- **Kyndred:** `v1.2.0`, `v1.2.3`, and `v1.2.5` (`windows-x86_64`)
 
 ---
 
@@ -52,7 +52,7 @@ chmod +x setup-kyndred-bottles.sh
 
 ### Step 3: Extract & Register Kyndred
 ```bash
-./setup-kyndred-bottles.sh ~/Downloads/Kyndred_1.2.3_x64-setup.exe
+./setup-kyndred-bottles.sh ~/Downloads/Kyndred_1.2.5_x64-setup.exe
 ```
 
 ### Step 4: Launch
@@ -100,6 +100,10 @@ Under Wine/Proton on Linux (especially with WebView2 software compositing enable
 ---
 
 ## Changelog
+
+### v1.0.3 (2026-12-13)
+- Verified full end-to-end upgrade and launch compatibility with **Kyndred 1.2.5** and **Bottles 67.12** (Flatpak).
+- Updated tested environment details and example installer commands for `v1.2.5`.
 
 ### v1.0.2 (2026-12-06)
 - Verified compatibility with **Kyndred 1.2.3** (same Tauri 1.8.3 / WebView2 stack as 1.2.0).

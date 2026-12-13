@@ -91,7 +91,7 @@ if [[ -z "$INSTALLER_PATH" ]]; then
     echo "  2. Import 'kyndred-bottles-config.yml' via:"
     echo "     Menu -> Import & Export -> Import from Backup -> Configuration"
     echo "  3. Re-run this script with your Kyndred installer path to extract & register it:"
-    echo "     $0 ~/Downloads/Kyndred_1.2.3_x64-setup.exe $BOTTLE_NAME"
+    echo "     $0 ~/Downloads/Kyndred_1.2.5_x64-setup.exe $BOTTLE_NAME"
     exit 0
 fi
 
