@@ -1,6 +1,6 @@
 # Running Kyndred (Windows) on Linux via Bottles
 
-This kit lets you run the Windows **Kyndred** desktop app (`Kyndred_*_x64-setup.exe`, a Tauri + Edge WebView2 app — tested with **v1.2.0**, **v1.2.3**, and **v1.2.5**) cleanly on Linux using **Bottles**.
+This kit lets you run the Windows **Kyndred** desktop app (`Kyndred_*_x64-setup.exe`, a Tauri + Edge WebView2 app — tested with **v1.2.0**, **v1.2.3**, **v1.2.5**, and **v1.2.9**) cleanly on Linux using **Bottles**.
 
 ## Why Normal Wine / Default Bottles Fails
 
@@ -20,7 +20,7 @@ Three separate issues break Kyndred out of the box under Wine/Bottles:
   - Debian / Ubuntu / Mint: `sudo apt install 7zip` (or `p7zip-full`)
   - Arch / SteamOS / CachyOS: `sudo pacman -S 7zip`
   - Fedora: `sudo dnf install 7zip`
-- Your downloaded `Kyndred_1.2.5_x64-setup.exe` (also works with `1.2.0`+)
+- Your downloaded `Kyndred_1.2.9_x64-setup.exe` (also works with `1.2.0`+)
 
 ## Tested Environment
 
@@ -32,7 +32,7 @@ This kit should work across distros (especially when using Bottles via Flatpak),
 - **Bottles:** `67.12` (Flatpak via Flathub; previously tested on `67.10`/`67.11`)
 - **Runner:** Steam **Proton Experimental** (`experimental-11.0-20261203b-x86_64`) copied as `proton-experimental-wine`
 - **Edge WebView2 Runtime:** `158.0.4370.61`
-- **Kyndred:** `v1.2.0`, `v1.2.3`, and `v1.2.5` (`windows-x86_64`)
+- **Kyndred:** `v1.2.0`, `v1.2.3`, `v1.2.5`, and `v1.2.9` (`windows-x86_64`)
 
 ---
 
@@ -52,7 +52,7 @@ chmod +x setup-kyndred-bottles.sh
 
 ### Step 3: Extract & Register Kyndred
 ```bash
-./setup-kyndred-bottles.sh ~/Downloads/Kyndred_1.2.5_x64-setup.exe
+./setup-kyndred-bottles.sh ~/Downloads/Kyndred_1.2.9_x64-setup.exe
 ```
 
 ### Step 4: Launch
@@ -95,11 +95,16 @@ Under Wine/Proton on Linux (especially with WebView2 software compositing enable
 
 ![Desktop character overlay rendering with a solid black backdrop over the Linux Mint desktop](assets/overlay-black-backdrop.png)
 
-- **Workaround:** Use the main Kyndred window normally and disable/hide the desktop character overlay.
+- **Workaround:** Use the main Kyndred window normally and disable/hide the desktop character overlay. Starting in **Kyndred `1.2.8` / `1.2.9`**, you can also turn off **Stay on top** under **Settings → Display** so other apps (Discord, Firefox, etc.) can cover the overlay cleanly instead of being hidden behind it.
 
 ---
 
 ## Changelog
+
+### v1.0.4 (2026-12-21)
+- Verified end-to-end upgrade and launch compatibility with **Kyndred 1.2.9** on **Bottles 67.12**.
+- Added a **Kyndred 1.2.8+ / 1.2.9 tip** under Known Limitations noting the new **Stay on top** toggle (*Settings → Display*) so other windows can cover the overlay.
+- Updated example installer paths to `Kyndred_1.2.9_x64-setup.exe`.
 
 ### v1.0.3 (2026-12-13)
 - Verified full end-to-end upgrade and launch compatibility with **Kyndred 1.2.5** and **Bottles 67.12** (Flatpak).
