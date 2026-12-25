@@ -1,6 +1,6 @@
 # Running Kyndred (Windows) on Linux via Bottles
 
-This kit lets you run the Windows **Kyndred** desktop app (`Kyndred_*_x64-setup.exe`, a Tauri + Edge WebView2 app — tested with **v1.2.0**, **v1.2.3**, **v1.2.5**, and **v1.2.9**) cleanly on Linux using **Bottles**.
+This kit lets you run the Windows **Kyndred** desktop app (`Kyndred_*_x64-setup.exe`, a Tauri + Edge WebView2 app — tested with **v1.2.0**, **v1.2.3**, **v1.2.5**, **v1.2.9**, and **v1.2.11**) cleanly on Linux using **Bottles**.
 
 ## Why Normal Wine / Default Bottles Fails
 
@@ -20,7 +20,7 @@ Three separate issues break Kyndred out of the box under Wine/Bottles:
   - Debian / Ubuntu / Mint: `sudo apt install 7zip` (or `p7zip-full`)
   - Arch / SteamOS / CachyOS: `sudo pacman -S 7zip`
   - Fedora: `sudo dnf install 7zip`
-- Your downloaded `Kyndred_1.2.9_x64-setup.exe` (also works with `1.2.0`+)
+- Your downloaded `Kyndred_1.2.11_x64-setup.exe` *(or pass `--latest` to the script to auto-download & verify the newest release)*
 
 ## Tested Environment
 
@@ -32,7 +32,7 @@ This kit should work across distros (especially when using Bottles via Flatpak),
 - **Bottles:** `67.12` (Flatpak via Flathub; previously tested on `67.10`/`67.11`)
 - **Runner:** Steam **Proton Experimental** (`experimental-11.0-20261203b-x86_64`) copied as `proton-experimental-wine`
 - **Edge WebView2 Runtime:** `158.0.4370.61`
-- **Kyndred:** `v1.2.0`, `v1.2.3`, `v1.2.5`, and `v1.2.9` (`windows-x86_64`)
+- **Kyndred:** `v1.2.0`, `v1.2.3`, `v1.2.5`, `v1.2.9`, and `v1.2.11` (`windows-x86_64`)
 
 ---
 
@@ -51,9 +51,11 @@ chmod +x setup-kyndred-bottles.sh
 3. Wait for Bottles to create the `Kyndred` bottle and install its dependencies (`allfonts`, `vcredist2022`, `webview2`).
 
 ### Step 3: Extract & Register Kyndred
+Auto-download the latest official Windows release (with SHA256 verification) and install it into the bottle:
 ```bash
-./setup-kyndred-bottles.sh ~/Downloads/Kyndred_1.2.9_x64-setup.exe
+./setup-kyndred-bottles.sh --latest
 ```
+*(Or pass a local installer you already downloaded: `./setup-kyndred-bottles.sh ~/Downloads/Kyndred_1.2.11_x64-setup.exe`.)*
 
 ### Step 4: Launch
 **Fully quit (`Ctrl+Q`) and reopen Bottles**, open the **Kyndred** bottle, and click **Play** on **Kyndred**!
@@ -63,10 +65,11 @@ chmod +x setup-kyndred-bottles.sh
 *(Optional: Click **`⋮` → Add Desktop Entry** next to Kyndred to pin it to your Linux application menu. If Bottles is Flatpak, grant `xdg-data/applications` in Flatseal so desktop entries work.)*
 
 ### Upgrading to a Newer Kyndred Version Later
-When Kyndred releases an update, download the new `Kyndred_*_x64-setup.exe` (instead of running the in-app NSIS updater) and re-run Step 3 with the new installer path:
+When Kyndred releases an update (instead of running the in-app NSIS updater), just re-run Step 3 with `--latest`:
 ```bash
-./setup-kyndred-bottles.sh ~/Downloads/Kyndred_<new-version>_x64-setup.exe
+./setup-kyndred-bottles.sh --latest
 ```
+*(Or pass a downloaded installer path directly: `./setup-kyndred-bottles.sh ~/Downloads/Kyndred_<new-version>_x64-setup.exe`.)*
 
 ---
 
@@ -100,6 +103,10 @@ Under Wine/Proton on Linux (especially with WebView2 software compositing enable
 ---
 
 ## Changelog
+
+### v1.0.5 (2026-12-25)
+- Verified end-to-end upgrade and launch compatibility with **Kyndred 1.2.11** (including `1.2.10` changes) on **Bottles 67.12**.
+- Added `--latest` mode to `setup-kyndred-bottles.sh`: automatically fetches the newest Windows release from `getkyndred.com/desktop/latest.json`, verifies its SHA256 checksum against `SHA256SUMS-windows-x86_64`, extracts the binaries, and updates the bottle in place.
 
 ### v1.0.4 (2026-12-21)
 - Verified end-to-end upgrade and launch compatibility with **Kyndred 1.2.9** on **Bottles 67.12**.
